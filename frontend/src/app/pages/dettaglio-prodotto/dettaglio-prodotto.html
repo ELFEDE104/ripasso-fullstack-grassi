@@ -1,0 +1,8 @@
+@if (errore()) {
+  <p>{{ errore() }}</p>
+} @else if (prodotto(); as p) {
+  <h2>{{ p.nome }}</h2>
+  <p>Prezzo: {{ p.prezzo | currency:'EUR' }}</p>
+  <p>Prezzo con IVA: {{ p.prezzo_ivato | currency:'EUR' }}</p>
+}
+<a routerLink="/">← Torna alla lista</a>

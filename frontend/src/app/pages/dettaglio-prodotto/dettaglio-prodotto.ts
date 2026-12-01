@@ -1,0 +1,27 @@
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ProdottoService } from '../../services/prodotto-service';
+import { Prodotto } from '../../models/prodotto.model';
+
+@Component({
+  selector: 'app-dettaglio-prodotto',
+  imports: [RouterLink, CurrencyPipe],
+  templateUrl: './dettaglio-prodotto.html'
+})
+export class DettaglioProdotto implements OnInit {
+  private route = inject(ActivatedRoute);
+  private service = inject(ProdottoService);
+
+  prodotto = signal<Prodotto | null>(null);
+  errore = signal('');
+
+  ngOnInit() {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.service.getProdotto(id).subscribe({
+      next: p => this.prodotto.set(p),
+      error: e => this.errore.set(e.status === 404
+        ? 'Prodotto inesistente' : 'Errore server')
+    });
+  }
+}
