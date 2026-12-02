@@ -3,6 +3,7 @@ import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProdottoService } from '../../services/prodotto-service';
 import { Prodotto } from '../../models/prodotto.model';
+import { CartService } from '../../services/cart-service';
 
 @Component({
   selector: 'app-dettaglio-prodotto',
@@ -12,6 +13,7 @@ import { Prodotto } from '../../models/prodotto.model';
 export class DettaglioProdotto implements OnInit {
   private route = inject(ActivatedRoute);
   private service = inject(ProdottoService);
+  cart = inject(CartService);
 
   prodotto = signal<Prodotto | null>(null);
   errore = signal('');

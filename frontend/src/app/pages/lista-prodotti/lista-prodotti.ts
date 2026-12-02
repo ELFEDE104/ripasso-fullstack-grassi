@@ -3,6 +3,7 @@ import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ProdottoService } from '../../services/prodotto-service';
 import { Prodotto } from '../../models/prodotto.model';
+import { CartService } from '../../services/cart-service';
 
 @Component({
   selector: 'app-lista-prodotti',
@@ -11,6 +12,7 @@ import { Prodotto } from '../../models/prodotto.model';
 })
 export class ListaProdotti implements OnInit {
   private service = inject(ProdottoService);
+   cart = inject(CartService);
 
   prodotti = signal<Prodotto[]>([]);
   loading = signal(true);
